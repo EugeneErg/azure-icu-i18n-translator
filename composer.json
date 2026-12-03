@@ -23,8 +23,9 @@
   },
   "minimum-stability": "stable",
   "require": {
-    "php": "^8.2",
     "ext-intl": "*",
+    "php": "^8.2",
+    "eugene-erg/http-provider-icu-i18n-translator": "^1.0",
     "eugene-erg/icu-i18n-translator": "^4.4",
     "psr/http-client": "^1.0",
     "psr/http-factory": "^1.1",

@@ -34,7 +34,7 @@ It speaks HTTP through [PSR-18](https://www.php-fig.org/psr/psr-18/): bring any 
 ```php
 use EugeneErg\AzureIcuI18nTranslator\AzureTranslator;
 use EugeneErg\AzureIcuI18nTranslator\Client\AzureClient;
-use EugeneErg\AzureIcuI18nTranslator\Http\HttpJsonClient;
+use EugeneErg\HttpProviderIcuI18nTranslator\Http\HttpJsonClient;
 use Nyholm\Psr7\Factory\Psr17Factory;
 use Symfony\Component\HttpClient\Psr18Client;
 
@@ -63,8 +63,10 @@ $translator = new Translator(..., translators: [$azure], formatters: [...]);
 | `maxTexts`, `maxCharacters` | `100`, `10000` | per request |
 | `cache`, `cacheTtl`, `cacheKey` | none, `86400`, `azure-icu-i18n-translator.languages` | the language list in a PSR-16 cache; without one it is asked once per object |
 
-`HttpJsonClient` takes a `RetryPolicy`: by default three attempts on 408, 429 and 5xx, waits of 1 s, 2 s … or
-the server's `Retry-After`, at most 30 s. `RetryPolicy::none()` turns it off.
+`HttpJsonClient` and its `RetryPolicy` come from
+[eugene-erg/http-provider-icu-i18n-translator](https://github.com/EugeneErg/http-provider-icu-i18n-translator), shared by
+the HTTP providers: by default three attempts on 408, 429, 5xx and throttling errors, waits of 1 s, 2 s … or the
+server's `Retry-After`, at most 30 s. `RetryPolicy::none()` turns it off.
 
 ### In Laravel, Symfony, CodeIgniter and Yii
 
@@ -76,7 +78,8 @@ Put the translator in the list of providers of the integration:
 
 ## Errors
 
-Everything thrown implements `AzureExceptionInterface`:
+Everything thrown about the service implements `ProviderExceptionInterface` (namespace
+`EugeneErg\HttpProviderIcuI18nTranslator\Exceptions`):
 
 - `TransportException`: no connection, or an HTTP error after the retries, with Azure's message; its code is the
   status (`401` for a wrong key or region, `403` for a used-up free tier, `429` for too many requests).
@@ -84,6 +87,17 @@ Everything thrown implements `AzureExceptionInterface`:
 
 A direction Azure does not translate throws the translator's `UnexpectedTranslateDirectionException`;
 `canTranslate()` tells it beforehand. The translator moves on to the next provider in every case.
+
+## Upgrading to 2.x
+
+The HTTP client, the retries, the exceptions and the placeholders moved to
+[eugene-erg/http-provider-icu-i18n-translator](https://github.com/EugeneErg/http-provider-icu-i18n-translator):
+
+- `AzureIcuI18nTranslator\Http\HttpJsonClient` and `RetryPolicy` are `EugeneErg\HttpProviderIcuI18nTranslator\Http\…`;
+- `AzureIcuI18nTranslator\Exceptions\…` are `EugeneErg\HttpProviderIcuI18nTranslator\Exceptions\…`, and `AzureExceptionInterface` is
+  `ProviderExceptionInterface`; `TransportException` keeps the type of the error the service named in `$errorType`.
+
+The behaviour is the same.
 
 ## Testing
 
