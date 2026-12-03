@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Tests;
 
 use EugeneErg\AzureIcuI18nTranslator\Client\AzureClient;
-use EugeneErg\AzureIcuI18nTranslator\Exceptions\InvalidResponseException;
-use EugeneErg\AzureIcuI18nTranslator\Http\HttpJsonClient;
+use EugeneErg\HttpProviderIcuI18nTranslator\Exceptions\InvalidResponseException;
+use EugeneErg\HttpProviderIcuI18nTranslator\Http\HttpJsonClient;
 use Nyholm\Psr7\Factory\Psr17Factory;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;

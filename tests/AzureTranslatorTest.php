@@ -6,8 +6,8 @@ namespace Tests;
 
 use EugeneErg\AzureIcuI18nTranslator\AzureTranslator;
 use EugeneErg\AzureIcuI18nTranslator\Client\AzureClient;
-use EugeneErg\AzureIcuI18nTranslator\Http\HttpJsonClient;
 use EugeneErg\AzureIcuI18nTranslator\Languages;
+use EugeneErg\HttpProviderIcuI18nTranslator\Http\HttpJsonClient;
 use EugeneErg\IcuI18nTranslator\DataTransferObjects\Variable;
 use EugeneErg\IcuI18nTranslator\Exceptions\UnexpectedTranslateDirectionException;
 use Nyholm\Psr7\Factory\Psr17Factory;

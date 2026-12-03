@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace EugeneErg\AzureIcuI18nTranslator\Client;
 
-use EugeneErg\AzureIcuI18nTranslator\Exceptions\InvalidResponseException;
-use EugeneErg\AzureIcuI18nTranslator\Exceptions\TransportException;
-use EugeneErg\AzureIcuI18nTranslator\Http\HttpJsonClient;
+use EugeneErg\HttpProviderIcuI18nTranslator\Exceptions\InvalidResponseException;
+use EugeneErg\HttpProviderIcuI18nTranslator\Exceptions\TransportException;
+use EugeneErg\HttpProviderIcuI18nTranslator\Http\HttpJsonClient;
 use SensitiveParameter;
 
 use function array_keys;
@@ -28,6 +28,8 @@ use const PHP_QUERY_RFC3986;
  */
 final readonly class AzureClient
 {
+    private HttpJsonClient $http;
+
     private string $endpoint;
 
     /**
@@ -35,13 +37,14 @@ final readonly class AzureClient
      * @param string|null $category a custom model of Custom Translator; null for the general one
      */
     public function __construct(
-        private HttpJsonClient $http,
+        HttpJsonClient $http,
         #[SensitiveParameter]
         private string $key,
         private string|null $region = null,
         private string|null $category = null,
         string $endpoint = 'https://api.cognitive.microsofttranslator.com',
     ) {
+        $this->http = $http->named('Azure Translator');
         $this->endpoint = rtrim($endpoint, '/');
     }
 

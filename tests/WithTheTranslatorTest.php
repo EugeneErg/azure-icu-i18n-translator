@@ -6,7 +6,7 @@ namespace Tests;
 
 use EugeneErg\AzureIcuI18nTranslator\AzureTranslator;
 use EugeneErg\AzureIcuI18nTranslator\Client\AzureClient;
-use EugeneErg\AzureIcuI18nTranslator\Http\HttpJsonClient;
+use EugeneErg\HttpProviderIcuI18nTranslator\Http\HttpJsonClient;
 use EugeneErg\IcuI18nTranslator\Testing\InMemoryTranslator;
 use Nyholm\Psr7\Factory\Psr17Factory;
 use PHPUnit\Framework\Attributes\Test;
