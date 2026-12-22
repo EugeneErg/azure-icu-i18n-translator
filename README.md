@@ -88,6 +88,13 @@ Everything thrown about the service implements `ProviderExceptionInterface` (nam
 A direction Azure does not translate throws the translator's `UnexpectedTranslateDirectionException`;
 `canTranslate()` tells it beforehand. The translator moves on to the next provider in every case.
 
+## Upgrading to 3.x
+
+For `eugene-erg/icu-i18n-translator` 5. Creating the provider stays as it is; called directly, it has one method for
+texts, `translate(TranslationRequest $request): TranslationResult`, instead of `translate()`, `translateBatch()` and
+`translateWithDetect()`. When the service stops answering midway (its quota has run out), what it translated is
+kept and the rest goes to the next provider.
+
 ## Upgrading to 2.x
 
 The HTTP client, the retries, the exceptions and the placeholders moved to
@@ -112,7 +119,8 @@ The tests answer from a fake PSR-18 client; nothing is sent to Azure.
 
 | Version | Since | Bug fixes | Security fixes |
 |---|---|---|---|
-| 2.x — LTS | 2026-12-03 | until 3.0 | until 2028-12-03 |
+| 3.x — LTS | 2026-12-22 | until 4.0 | until 2028-12-22 |
+| 2.x | 2026-12-03 | — | until 2027-12-03 |
 | 1.x | 2026-12-03 | — | until 2027-06-03 |
 
 What the rows promise, and how to report a vulnerability: the [support policy](https://github.com/EugeneErg/.github/blob/main/SUPPORT.md) and the [security policy](https://github.com/EugeneErg/.github/blob/main/SECURITY.md).
